@@ -1,0 +1,1433 @@
+
+/* =====================================================
+   ALPHA LABS - RETRO COMPUTER INTRO
+   CRT MONITOR + MECHANICAL KEYBOARD
+===================================================== */
+
+.retro-keyboard-section {
+  --retro-cream: #f3ebdd;
+  --retro-paper: #fff9ed;
+  --retro-dark: #211f1b;
+  --retro-orange: #d66b42;
+  --retro-orange-dark: #ad4e2d;
+  --retro-green: #b8c5a5;
+  --crt-green: #b8e6a0;
+  --crt-green-bright: #d8ffc2;
+  --crt-dark: #111b17;
+
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 1020px);
+  margin-inline: auto;
+  padding: 12px 22px 28px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  isolation: isolate;
+}
+
+/* Ambient light behind the workstation */
+
+.retro-keyboard-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 75%;
+  height: 48%;
+
+  top: 12%;
+  left: 12%;
+
+  border-radius: 50%;
+
+  background: rgba(214, 107, 66, 0.11);
+  filter: blur(90px);
+
+  animation: workstation-glow 6s ease-in-out infinite alternate;
+}
+
+.retro-keyboard-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 55%;
+  height: 20%;
+
+  bottom: 12%;
+  left: 22%;
+
+  border-radius: 50%;
+  background: rgba(23, 23, 23, 0.14);
+  filter: blur(35px);
+}
+
+@keyframes workstation-glow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* =====================================================
+   CRT MONITOR
+===================================================== */
+
+.crt-monitor {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 780px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  animation: monitor-arrive 1.25s cubic-bezier(0.16, 1, 0.3, 1)
+    both;
+
+  transform-origin: center bottom;
+}
+
+@keyframes monitor-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(55px) scale(0.88) rotateX(8deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.015) rotateX(-1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+}
+
+/* Monitor outer casing */
+
+.monitor-shell {
+  position: relative;
+
+  width: 100%;
+  padding: 15px 17px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 30px 30px 23px 23px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff9eb 0%,
+      #e8ddc9 35%,
+      #d5c7b1 72%,
+      #bcae98 100%
+    );
+
+  box-shadow:
+    0 30px 65px rgba(37, 30, 22, 0.2),
+    0 12px 20px rgba(37, 30, 22, 0.12),
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 10px rgba(83, 66, 45, 0.18);
+
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.crt-monitor:hover .monitor-shell {
+  transform: translateY(-4px) rotateX(1deg);
+
+  box-shadow:
+    0 38px 75px rgba(37, 30, 22, 0.23),
+    0 14px 25px rgba(37, 30, 22, 0.13),
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 10px rgba(83, 66, 45, 0.18);
+}
+
+.monitor-top-edge {
+  height: 5px;
+  margin: -5px 20px 10px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+/* Bezel */
+
+.monitor-bezel {
+  padding: 12px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #b9ad99,
+    #e4d8c5 22%,
+    #b8aa94 65%,
+    #9f927e
+  );
+
+  box-shadow:
+    inset 0 3px 7px rgba(65, 52, 37, 0.26),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.5);
+}
+
+/* =====================================================
+   CRT GLASS
+===================================================== */
+
+.crt-glass {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  background: #0c1511;
+
+  box-shadow:
+    inset 0 0 0 3px #252c26,
+    inset 0 0 35px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.7);
+}
+
+.crt-screen {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 305px;
+  padding: 23px 30px 20px;
+
+  overflow: hidden;
+
+  color: var(--crt-green);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(57, 112, 72, 0.22),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #18251c,
+      #0d1712 55%,
+      #101b15
+    );
+
+  box-shadow:
+    inset 0 0 35px rgba(0, 0, 0, 0.9),
+    inset 0 0 90px rgba(86, 172, 100, 0.08);
+}
+
+/* CRT glass curved vignette */
+
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.48);
+}
+
+/* Scanlines */
+
+.crt-scanlines {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.24;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.48) 3px,
+    rgba(0, 0, 0, 0.48) 4px
+  );
+
+  animation: scanline-drift 9s linear infinite;
+}
+
+@keyframes scanline-drift {
+  from {
+    background-position-y: 0;
+  }
+
+  to {
+    background-position-y: 100px;
+  }
+}
+
+/* Screen glow */
+
+.crt-screen-glow {
+  position: absolute;
+  z-index: 1;
+  inset: -25%;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(157, 233, 133, 0.1),
+    transparent 55%
+  );
+
+  animation: crt-pulse 4s ease-in-out infinite;
+}
+
+@keyframes crt-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Screen noise */
+
+.crt-screen-noise {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.055;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+  animation: screen-noise 0.22s steps(2) infinite;
+}
+
+@keyframes screen-noise {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(1%, -1%);
+  }
+
+  50% {
+    transform: translate(-1%, 1%);
+  }
+
+  75% {
+    transform: translate(1%, 1%);
+  }
+
+  100% {
+    transform: translate(-1%, -1%);
+  }
+}
+
+/* Glass reflection */
+
+.crt-reflection {
+  position: absolute;
+  z-index: 6;
+  top: -55%;
+  left: -25%;
+
+  width: 50%;
+  height: 190%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.065) 48%,
+    rgba(255, 255, 255, 0.015) 54%,
+    transparent 68%
+  );
+
+  transform: rotate(8deg);
+  animation: glass-reflection 9s ease-in-out infinite;
+}
+
+@keyframes glass-reflection {
+  0%,
+  15% {
+    transform: translateX(-30%) rotate(8deg);
+    opacity: 0.35;
+  }
+
+  55% {
+    transform: translateX(160%) rotate(8deg);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateX(160%) rotate(8deg);
+    opacity: 0.25;
+  }
+}
+
+/* =====================================================
+   MONITOR HEADER
+===================================================== */
+
+.crt-header {
+  position: relative;
+  z-index: 7;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid rgba(184, 230, 160, 0.2);
+}
+
+.crt-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: rgba(184, 230, 160, 0.85);
+
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.crt-brand-symbol {
+  color: var(--retro-orange);
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 7px 9px;
+
+  border: 1px solid rgba(184, 230, 160, 0.2);
+  border-radius: 4px;
+
+  color: rgba(184, 230, 160, 0.7);
+  background: rgba(184, 230, 160, 0.035);
+
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.sound-toggle:hover,
+.sound-toggle.sound-on {
+  color: var(--crt-green-bright);
+  border-color: rgba(184, 230, 160, 0.55);
+  background: rgba(184, 230, 160, 0.08);
+}
+
+.sound-icon {
+  font-size: 13px;
+}
+
+/* =====================================================
+   MONITOR CONTENT
+===================================================== */
+
+.crt-content {
+  position: relative;
+  z-index: 7;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 215px;
+  padding-top: 23px;
+}
+
+.crt-system-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: rgba(184, 230, 160, 0.6);
+
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.crt-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--crt-green-bright);
+
+  box-shadow: 0 0 10px rgba(184, 230, 160, 0.8);
+
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(184, 230, 160, 0.8);
+  }
+
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px rgba(184, 230, 160, 0.3);
+  }
+}
+
+/* The actual typed name */
+
+.crt-output {
+  position: relative;
+
+  min-height: 88px;
+  margin-top: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  color: var(--crt-green-bright);
+
+  font-family: var(--font-code);
+  font-size: clamp(25px, 4.4vw, 47px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  text-shadow:
+    0 0 4px rgba(184, 230, 160, 0.9),
+    0 0 12px rgba(139, 230, 120, 0.65),
+    0 0 28px rgba(139, 230, 120, 0.25);
+
+  animation: text-phosphor 3s ease-in-out infinite;
+}
+
+@keyframes text-phosphor {
+  0%,
+  100% {
+    filter: brightness(0.92);
+  }
+
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+.crt-output-text {
+  display: inline;
+}
+
+.output-complete {
+  color: #e1ffcf;
+}
+
+/* Cursor */
+
+.crt-cursor {
+  display: inline-block;
+  margin-left: 5px;
+
+  color: var(--crt-green-bright);
+
+  animation: cursor-blink 0.75s steps(2) infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Status */
+
+.crt-status-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 9px;
+
+  color: rgba(184, 230, 160, 0.7);
+
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.crt-status-code {
+  color: var(--retro-orange);
+  font-weight: 700;
+}
+
+/* Monitor bottom text */
+
+.crt-bottom-line {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(184, 230, 160, 0.13);
+
+  color: rgba(184, 230, 160, 0.4);
+
+  font-family: var(--font-code);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.crt-audio-hint {
+  margin-top: 13px;
+
+  color: rgba(184, 230, 160, 0.52);
+
+  font-family: var(--font-code);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+
+  animation: hint-blink 2s ease-in-out infinite;
+}
+
+@keyframes hint-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   MONITOR CONTROL STRIP
+===================================================== */
+
+.monitor-control-strip {
+  min-height: 40px;
+  padding: 8px 10px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.monitor-control-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #827764;
+
+  font-family: var(--font-code);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.monitor-power-light {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #a5b97b;
+
+  box-shadow: 0 0 7px rgba(165, 185, 123, 0.8);
+
+  animation: power-light 2.5s ease-in-out infinite;
+}
+
+@keyframes power-light {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.monitor-control-center {
+  display: flex;
+  gap: 7px;
+}
+
+.monitor-control-button {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #c8baa4, #968873);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.monitor-model {
+  color: #827764;
+
+  font-family: var(--font-code);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+/* =====================================================
+   MONITOR STAND
+===================================================== */
+
+.monitor-neck {
+  width: 25%;
+  height: 29px;
+
+  background: linear-gradient(
+    90deg,
+    #b2a58f,
+    #e1d5c0 40%,
+    #b2a58f
+  );
+
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.12);
+}
+
+.monitor-base {
+  position: relative;
+
+  width: 39%;
+  height: 17px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 5px 5px 12px 12px;
+
+  background: linear-gradient(
+    180deg,
+    #e8dcc8,
+    #b8aa94
+  );
+
+  box-shadow:
+    0 7px 12px rgba(0, 0, 0, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.8);
+}
+
+.monitor-base span {
+  color: #857967;
+
+  font-family: var(--font-code);
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+/* =====================================================
+   KEYBOARD PERSPECTIVE
+===================================================== */
+
+.keyboard-perspective {
+  position: relative;
+  z-index: 3;
+
+  width: min(100%, 740px);
+  margin-top: -1px;
+
+  perspective: 1100px;
+
+  animation: keyboard-arrive 1.2s 0.25s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes keyboard-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(35px) rotateX(18deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* =====================================================
+   MECHANICAL KEYBOARD BODY
+===================================================== */
+
+.retro-keyboard {
+  position: relative;
+
+  width: 100%;
+  padding: 13px 15px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 15px 15px 20px 20px;
+
+  background: linear-gradient(
+    145deg,
+    #fff7e8,
+    #dfd2bd 45%,
+    #c4b69f
+  );
+
+  box-shadow:
+    0 24px 35px rgba(34, 28, 22, 0.22),
+    0 9px 12px rgba(34, 28, 22, 0.14),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 6px rgba(89, 69, 46, 0.2);
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.5s ease;
+}
+
+.keyboard-perspective:hover .retro-keyboard {
+  transform: rotateX(3deg) translateY(-3px);
+}
+
+.keyboard-top,
+.keyboard-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keyboard-top {
+  padding: 0 5px 10px;
+
+  color: #776d5f;
+
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.keyboard-brand {
+  color: var(--retro-orange-dark);
+}
+
+.keyboard-model {
+  font-size: 7px;
+}
+
+.keyboard-light {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #9cae76;
+  box-shadow: 0 0 8px rgba(156, 174, 118, 0.8);
+}
+
+/* =====================================================
+   KEY ROWS
+===================================================== */
+
+.keyboard-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Individual keycap */
+
+.keyboard-key {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 6px;
+
+  color: #655b4d;
+
+  background: linear-gradient(
+    145deg,
+    #fffdf5 0%,
+    #f1e7d6 60%,
+    #e1d3bd 100%
+  );
+
+  box-shadow:
+    0 4px 0 #b6a78f,
+    0 6px 7px rgba(58, 46, 32, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+
+  transform: translateY(0);
+
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.keyboard-key span {
+  position: relative;
+  z-index: 1;
+}
+
+.keyboard-key.key-active {
+  transform: translateY(4px);
+
+  color: #fff8eb;
+
+  background: linear-gradient(
+    145deg,
+    #e58b62,
+    #c85d38
+  );
+
+  box-shadow:
+    0 0 0 #a34a2b,
+    0 1px 2px rgba(58, 46, 32, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Special keys */
+
+.keyboard-key.shift-key {
+  flex: 1.6;
+  font-size: 8px;
+}
+
+.keyboard-key.backspace-key {
+  flex: 1.5;
+
+  color: #fff8eb;
+  background: linear-gradient(145deg, #d77b55, #b95131);
+
+  box-shadow:
+    0 4px 0 #93452e,
+    0 6px 7px rgba(58, 46, 32, 0.2);
+}
+
+.keyboard-key.backspace-key.key-active {
+  background: #a8492c;
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #93452e;
+}
+
+.keyboard-key.space-key {
+  flex: 3.7;
+}
+
+.keyboard-key.enter-key {
+  flex: 1.5;
+  color: var(--retro-orange-dark);
+  font-size: 8px;
+}
+
+.keyboard-bottom {
+  padding: 11px 5px 0;
+
+  color: #827764;
+
+  font-family: var(--font-code);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* =====================================================
+   CAPTION
+===================================================== */
+
+.keyboard-caption {
+  width: min(100%, 550px);
+  margin: 26px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  animation: caption-appear 0.8s 0.9s ease both;
+}
+
+@keyframes caption-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.keyboard-caption p {
+  margin: 0;
+
+  color: #83796a;
+
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+.caption-line {
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(131, 121, 106, 0.5)
+  );
+}
+
+.caption-line:last-child {
+  transform: rotate(180deg);
+}
+
+.caption-star {
+  margin-left: 7px;
+  color: var(--retro-orange);
+
+  display: inline-block;
+  animation: star-spin 8s linear infinite;
+}
+
+@keyframes star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   INTRO PHASE EFFECTS
+===================================================== */
+
+.phase-typing-name .crt-output,
+.phase-typing-handle .crt-output {
+  animation:
+    text-phosphor 3s ease-in-out infinite,
+    output-flicker 0.16s steps(2) 2;
+}
+
+@keyframes output-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.phase-complete .crt-screen-glow {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse,
+    rgba(157, 233, 133, 0.2),
+    transparent 65%
+  );
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .retro-keyboard-section {
+    width: 100%;
+    padding-inline: 25px;
+  }
+
+  .crt-screen {
+    min-height: 275px;
+    padding: 20px 24px;
+  }
+
+  .crt-content {
+    min-height: 195px;
+  }
+
+  .keyboard-key {
+    height: 36px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .retro-keyboard-section {
+    width: 100%;
+    padding: 5px 12px 24px;
+  }
+
+  .retro-keyboard-section::before {
+    width: 95%;
+    left: 2.5%;
+    filter: blur(55px);
+  }
+
+  .crt-monitor {
+    width: 100%;
+  }
+
+  .monitor-shell {
+    padding: 9px 9px 8px;
+    border-radius: 20px 20px 16px 16px;
+  }
+
+  .monitor-top-edge {
+    margin: -3px 14px 7px;
+    height: 3px;
+  }
+
+  .monitor-bezel {
+    padding: 7px;
+    border-radius: 13px;
+  }
+
+  .crt-glass {
+    border-radius: 10px;
+  }
+
+  .crt-screen {
+    min-height: 230px;
+    padding: 14px 13px 12px;
+  }
+
+  .crt-header {
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .crt-brand {
+    gap: 5px;
+    font-size: 7px;
+    letter-spacing: 0.055em;
+  }
+
+  .crt-brand-symbol {
+    font-size: 18px;
+  }
+
+  .sound-toggle {
+    gap: 3px;
+    padding: 6px;
+    font-size: 7px;
+  }
+
+  .crt-content {
+    min-height: 170px;
+    padding-top: 17px;
+  }
+
+  .crt-system-label {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  .crt-live-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .crt-output {
+    min-height: 74px;
+    margin-top: 15px;
+    font-size: clamp(19px, 6vw, 31px);
+  }
+
+  .crt-status-line {
+    margin-top: 8px;
+    font-size: 7px;
+    letter-spacing: 0.035em;
+  }
+
+  .crt-bottom-line {
+    padding-top: 12px;
+    font-size: 6px;
+    letter-spacing: 0.045em;
+  }
+
+  .crt-audio-hint {
+    font-size: 6px;
+  }
+
+  .monitor-control-strip {
+    min-height: 30px;
+    padding-top: 6px;
+  }
+
+  .monitor-control-left,
+  .monitor-model {
+    font-size: 6px;
+  }
+
+  .monitor-control-button {
+    width: 8px;
+    height: 8px;
+  }
+
+  .monitor-neck {
+    height: 20px;
+  }
+
+  .monitor-base {
+    height: 13px;
+    width: 42%;
+  }
+
+  .monitor-base span {
+    font-size: 5px;
+  }
+
+  .keyboard-perspective {
+    width: 100%;
+    margin-top: 0;
+    perspective: 800px;
+  }
+
+  .retro-keyboard {
+    padding: 9px 8px 8px;
+    border-radius: 10px 10px 14px 14px;
+  }
+
+  .keyboard-top {
+    padding: 0 3px 8px;
+    font-size: 7px;
+  }
+
+  .keyboard-model {
+    font-size: 6px;
+  }
+
+  .keyboard-keys {
+    gap: 5px;
+  }
+
+  .keyboard-row {
+    gap: 4px;
+  }
+
+  .keyboard-key {
+    height: clamp(26px, 7.5vw, 34px);
+    border-radius: 4px;
+    font-size: clamp(7px, 2.1vw, 9px);
+
+    box-shadow:
+      0 3px 0 #b6a78f,
+      0 4px 4px rgba(58, 46, 32, 0.15),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  }
+
+  .keyboard-key.shift-key,
+  .keyboard-key.enter-key {
+    font-size: 6px;
+  }
+
+  .keyboard-key.backspace-key {
+    box-shadow:
+      0 3px 0 #93452e,
+      0 4px 4px rgba(58, 46, 32, 0.15);
+  }
+
+  .keyboard-key.key-active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 transparent;
+  }
+
+  .keyboard-bottom {
+    padding: 8px 3px 0;
+    font-size: 6px;
+  }
+
+  .keyboard-caption {
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .keyboard-caption p {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+  .retro-keyboard-section {
+    padding-inline: 8px;
+  }
+
+  .crt-screen {
+    min-height: 210px;
+    padding: 12px 9px;
+  }
+
+  .crt-brand {
+    font-size: 6px;
+  }
+
+  .sound-toggle {
+    font-size: 6px;
+  }
+
+  .crt-output {
+    font-size: 19px;
+  }
+
+  .keyboard-key {
+    height: 25px;
+    font-size: 7px;
+  }
+
+  .keyboard-key.shift-key,
+  .keyboard-key.enter-key {
+    font-size: 5px;
+  }
+
+  .keyboard-caption p {
+    font-size: 6px;
+  }
+}
+
+/* =====================================================
+   SHORT LANDSCAPE SCREENS
+===================================================== */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .retro-keyboard-section {
+    padding-top: 0;
+    padding-bottom: 12px;
+  }
+
+  .crt-screen {
+    min-height: 230px;
+  }
+
+  .crt-content {
+    min-height: 165px;
+  }
+
+  .keyboard-key {
+    height: 30px;
+  }
+
+  .keyboard-caption {
+    margin-top: 14px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY / REDUCED MOTION
+===================================================== */
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--retro-orange);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-keyboard-section *,
+  .retro-keyboard-section *::before,
+  .retro-keyboard-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

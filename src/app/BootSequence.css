@@ -1,0 +1,532 @@
+
+/* =====================================================
+   ALPHA LABS
+   GLOBAL BOOT & SCREEN TRANSITIONS
+   CRT WORKSTATION EDITION
+===================================================== */
+
+:root {
+  --boot-cream: #f3ebdd;
+  --boot-charcoal: #171717;
+  --boot-orange: #d66b42;
+  --boot-sage: #b8c5a5;
+
+  --boot-font-display: var(--font-space-grotesk), sans-serif;
+  --boot-font-body: var(--font-inter), sans-serif;
+  --boot-font-code: var(--font-jetbrains-mono), monospace;
+}
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+}
+
+body.boot-scroll-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Prevent horizontal overflow during animations */
+
+.app-shell,
+.intro-screen,
+.loading-screen {
+  max-width: 100%;
+}
+
+/* =====================================================
+   SHARED SCREEN TRANSITIONS
+===================================================== */
+
+.screen-transition {
+  position: fixed;
+  inset: 0;
+
+  z-index: 900;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  animation: screen-enter 0.85s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  backface-visibility: hidden;
+}
+
+@keyframes screen-enter {
+  0% {
+    opacity: 0;
+    transform: scale(1.035);
+    filter: blur(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* =====================================================
+   SCREEN 1: RETRO COMPUTER INTRO
+===================================================== */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+
+  z-index: 900;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 38%,
+      rgba(255, 255, 255, 0.75),
+      transparent 60%
+    ),
+    var(--boot-cream);
+
+  color: var(--boot-charcoal);
+
+  isolation: isolate;
+}
+
+/* Ambient background */
+
+.intro-atmosphere {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(214, 107, 66, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(184, 197, 165, 0.2),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(214, 107, 66, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.45),
+      transparent 55%
+    );
+
+  animation: atmosphere-breathe 8s ease-in-out infinite;
+}
+
+@keyframes atmosphere-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   INTRO CONTENT
+===================================================== */
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(1100px, calc(100% - 48px));
+
+  min-height: 100%;
+  min-height: 100dvh;
+
+  margin-inline: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  padding:
+    max(32px, env(safe-area-inset-top))
+    0
+    max(24px, env(safe-area-inset-bottom));
+}
+
+/* Top and bottom labels */
+
+.intro-top-label,
+.intro-bottom-label {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-family: var(--boot-font-code);
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+
+  color: rgba(23, 23, 23, 0.58);
+
+  animation: label-reveal 1s ease both;
+}
+
+.intro-top-label {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.intro-bottom-label {
+  animation-delay: 0.25s;
+}
+
+/* Status indicator */
+
+.intro-status-dot {
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+
+  background: var(--boot-orange);
+
+  box-shadow:
+    0 0 8px rgba(214, 107, 66, 0.65),
+    0 0 17px rgba(214, 107, 66, 0.25);
+
+  animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes label-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   RETRO WORKSTATION LAYOUT
+===================================================== */
+
+/*
+  RetroKeyboard.tsx renders:
+  1. CRT monitor
+  2. Monitor stand
+  3. Mechanical keyboard
+  4. Intro caption
+
+  The workstation is centered between the
+  top and bottom intro labels.
+*/
+
+.intro-content > .retro-keyboard-section {
+  flex: 1 0 auto;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  margin-block: 15px;
+}
+
+/* =====================================================
+   SCREEN 2: ALPHA LABS BOOT LOADER
+===================================================== */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+
+  z-index: 950;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background: var(--boot-charcoal);
+  color: var(--boot-cream);
+
+  isolation: isolate;
+}
+
+/* =====================================================
+   SCREEN 3: MAIN PORTFOLIO
+===================================================== */
+
+.main-screen {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: clip;
+
+  background: var(--boot-cream);
+
+  animation: portfolio-reveal 1.15s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes portfolio-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(10px);
+  }
+
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+#main-content {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Anchor target spacing for fixed navbar */
+
+#main-content section[id],
+#main-content [id] {
+  scroll-margin-top: 110px;
+}
+
+/* =====================================================
+   NAVBAR COMPATIBILITY
+===================================================== */
+
+/*
+  IMPORTANT:
+  Render Navbar outside .main-screen in page.tsx.
+
+  This prevents the main-screen entrance transform
+  from trapping the navbar's position: fixed behavior.
+*/
+
+.site-navbar {
+  position: fixed;
+  top: 20px;
+
+  z-index: 10000;
+}
+
+/* =====================================================
+   TABLET OPTIMIZATION
+===================================================== */
+
+@media (max-width: 900px) {
+  .intro-content {
+    width: calc(100% - 40px);
+  }
+
+  .intro-content > .retro-keyboard-section {
+    margin-block: 12px;
+  }
+}
+
+/* =====================================================
+   MOBILE OPTIMIZATION
+===================================================== */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  .intro-screen {
+    align-items: flex-start;
+  }
+
+  .intro-content {
+    width: calc(100% - 32px);
+
+    min-height: 100dvh;
+
+    padding-top: max(22px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .intro-top-label,
+  .intro-bottom-label {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .intro-content > .retro-keyboard-section {
+    flex: 1 0 auto;
+
+    margin-block: 12px;
+  }
+
+  .main-screen {
+    overflow: clip;
+  }
+
+  #main-content section[id],
+  #main-content [id] {
+    scroll-margin-top: 88px;
+  }
+
+  .site-navbar {
+    top: 10px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 480px) {
+  .intro-content {
+    width: calc(100% - 24px);
+  }
+
+  .intro-top-label,
+  .intro-bottom-label {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  .intro-content > .retro-keyboard-section {
+    margin-block: 8px;
+  }
+}
+
+/* =====================================================
+   VERY SHORT SCREENS
+===================================================== */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .intro-screen {
+    align-items: flex-start;
+  }
+
+  .intro-content {
+    min-height: 650px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .intro-content > .retro-keyboard-section {
+    margin-block: 5px;
+  }
+}
+
+/* =====================================================
+   LANDSCAPE MOBILE
+===================================================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .intro-screen {
+    align-items: flex-start;
+  }
+
+  .intro-content {
+    min-height: 650px;
+
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .intro-content > .retro-keyboard-section {
+    margin-block: 5px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,312 @@
+
+.boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 30px;
+  background: #171717;
+  color: #f3ebdd;
+  animation: boot-fade-in 0.5s ease both;
+}
+
+.boot-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(243, 235, 221, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 235, 221, 0.035) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.boot-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.13) 4px
+  );
+  opacity: 0.45;
+}
+
+.boot-noise {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-shift 0.25s steps(2) infinite;
+}
+
+.loader-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 650px);
+}
+
+.loader-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  animation: reveal-down 0.7s ease both;
+}
+
+.loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.loader-symbol {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d66b42;
+  color: #fffdf8;
+  font-size: 26px;
+  animation: symbol-pulse 1.8s ease-in-out infinite;
+}
+
+.loader-version {
+  color: #8d877c;
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.loader-main {
+  margin-top: clamp(55px, 10vh, 95px);
+}
+
+.loader-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b8c5a5;
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 2px;
+  animation: reveal-up 0.7s 0.2s both;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d66b42;
+  box-shadow: 0 0 12px #d66b42;
+  animation: blink 0.8s infinite;
+}
+
+.loader-main h1 {
+  min-height: 2em;
+  margin: 22px 0 35px;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 86px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -4px;
+  animation: reveal-up 0.8s 0.35s both;
+}
+
+.loader-main h1 span {
+  color: #d66b42;
+}
+
+.loader-main h1.welcome-visible {
+  animation: welcome-reveal 0.7s ease both;
+}
+
+.loader-terminal {
+  border: 1px solid #403d36;
+  background: rgba(255, 255, 255, 0.025);
+  animation: reveal-up 0.7s 0.5s both;
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 15px;
+  border-bottom: 1px solid #403d36;
+  color: #898477;
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.terminal-body {
+  min-height: 100px;
+  padding: 13px 15px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.terminal-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: #b8c5a5;
+  animation: terminal-appear 0.3s ease both;
+}
+
+.terminal-arrow {
+  color: #d66b42;
+}
+
+.terminal-cursor {
+  animation: blink 0.7s steps(2) infinite;
+}
+
+.terminal-ok {
+  margin-left: auto;
+  color: #d66b42;
+}
+
+.loader-progress {
+  margin-top: 30px;
+  animation: reveal-up 0.7s 0.65s both;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #a9a397;
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.progress-info span:last-child {
+  color: #d66b42;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  background: #39352f;
+}
+
+.loader-progress-fill {
+  position: relative;
+  height: 100%;
+  background: #d66b42;
+  box-shadow: 0 0 12px rgba(214, 107, 66, 0.8);
+  transition: width 0.03s linear;
+}
+
+.loader-progress-fill::after {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 25px;
+  height: 10px;
+  background: #fff0dc;
+  filter: blur(5px);
+  content: "";
+}
+
+.loader-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  color: #777064;
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 1px;
+  animation: reveal-up 0.7s 0.8s both;
+}
+
+@keyframes boot-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-down {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes welcome-reveal {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes terminal-appear {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes symbol-pulse {
+  50% { box-shadow: 0 0 22px rgba(214, 107, 66, 0.4); }
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+@keyframes noise-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2%, -1%); }
+  50% { transform: translate(-1%, 2%); }
+  75% { transform: translate(1%, 1%); }
+  100% { transform: translate(-2%, -1%); }
+}
+
+@media (max-width: 600px) {
+  .boot-loader {
+    padding: 22px;
+  }
+
+  .loader-main h1 {
+    letter-spacing: -2px;
+  }
+
+  .terminal-body {
+    font-size: 9px;
+  }
+
+  .loader-footer {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-loader,
+  .loader-top,
+  .loader-label,
+  .loader-main h1,
+  .loader-terminal,
+  .loader-progress,
+  .loader-footer,
+  .boot-noise,
+  .loader-symbol {
+    animation: none !important;
+  }
+
+  .loader-progress-fill {
+    transition: none;
+  }
+}

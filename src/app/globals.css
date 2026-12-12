@@ -1,26 +1,317 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   ALPHA LABS - DESIGN SYSTEM
+   Retro Futuristic / Mixed Atmosphere
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --color-ink: #171717;
+  --color-paper: #f3ebdd;
+  --color-white: #fffdf8;
+  --color-orange: #d66b42;
+  --color-orange-dark: #b95330;
+  --color-sage: #b8c5a5;
+  --color-muted: #888176;
+  --color-line: rgba(23, 23, 23, 0.16);
+
+  /* Backgrounds */
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --surface-dark: #20201e;
+  --surface-light: #fffaf1;
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), Arial, sans-serif;
+--font-body: var(--font-inter), Arial, sans-serif;
+--font-code: var(--font-jetbrains-mono), monospace;
+
+  /* Layout */
+  --page-padding: clamp(20px, 5vw, 80px);
+  --content-width: 1440px;
+
+  /* Motion */
+  --ease-retro: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   RESET & BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a89c89;
+  border: 2px solid var(--color-paper);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange);
+}
+
+/* =========================================
+   REUSABLE LAYOUT
+========================================= */
+
+.site-container {
+  width: min(100% - (var(--page-padding) * 2), var(--content-width));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(80px, 12vw, 160px);
+}
+
+.section-dark {
+  background: var(--surface-dark);
+  color: var(--color-white);
+}
+
+.section-light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.display-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.92;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.eyebrow {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+/* =========================================
+   RETRO VISUAL DETAILS
+========================================= */
+
+.paper-texture {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+
+.retro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.retro-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 12px rgba(214, 107, 66, 0.45);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button-retro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    transform 250ms var(--ease-retro),
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.button-retro:hover {
+  transform: translateY(-3px);
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.button-outline:hover {
+  color: var(--color-white);
+}
+
+/* =========================================
+   MOTION
+========================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.float-animation {
+  animation: float 5s ease-in-out infinite;
+}
+
+.cursor-blink {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+.rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* =========================================
+   RESPONSIVE & ACCESSIBILITY
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 22px;
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
